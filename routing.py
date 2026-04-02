@@ -1015,7 +1015,7 @@ if submitted:
         primary_src   = "pVerify"
         waterfall_seq = []
     else:
-        primary_src   = determine_primary_source(payer_sel)
+        primary_src   = determine_primary_source(payer_sel, payer_code_inp)
         waterfall_seq = get_waterfall_sequence(primary_src)
 
     st.markdown("<br>", unsafe_allow_html=True)

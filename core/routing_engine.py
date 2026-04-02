@@ -123,7 +123,10 @@ PVERIFY_PAYERS = [
 ]
 
 # ─── PRACTICE TYPE CODES ──────────────────────────────────────────────────────
-def determine_primary_source(payer_name: str) -> str:
+def determine_primary_source(payer_name: str, payer_code: str = None) -> str:
+    if payer_code in ("00001", "87726"):
+        return "Optum"
+
     up = payer_name.upper()
     if up in CHANGE_HEALTHCARE_PAYERS or any(p in up for p in CHANGE_HEALTHCARE_PAYERS):
         return "Change Healthcare"
